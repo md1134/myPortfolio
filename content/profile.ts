@@ -1,11 +1,11 @@
 export const about = [
-  "I am studying at the University of Zambia, where my degree is in progress. My main interest is backend engineering: designing APIs and databases, connecting systems to the services people already use, and turning scattered information into data that can be analysed. My project work includes a study planning application that earned a Grade A and a team data project on Luanshya Municipal Council.",
+  "I am studying at the University of Zambia and am set to graduate on 21 May 2027. My main interest is backend engineering: designing APIs and databases, connecting systems to the services people already use, and turning scattered information into data that can be analysed. My project work includes a study planning application that earned a Grade A and a team data project on Luanshya Municipal Council.",
   "I like to understand how the parts of a system fit together before building them, and I have taken that into technical leadership on team projects. I am looking for software engineering jobs and internships, freelance work and academic opportunities.",
 ];
 
 export const education = {
   institution: "University of Zambia",
-  status: "Degree in progress",
+  status: "Degree in progress. Graduation set for 21 May 2027.",
 };
 
 export const approach = [
