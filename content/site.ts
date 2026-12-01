@@ -10,6 +10,8 @@ export const site = {
   introduction:
     "My project work spans APIs, database design, a WhatsApp integration and public-sector data. I was the Technical Lead on Mvula, and Team Tesseract, my team, won the UNDP AI for Good Challenge.",
   email: "",
+  /** Optional headshot. Put the image in /public and set its path, for example "/photo.jpg". */
+  photo: "",
   github: "https://github.com/md1134",
   linkedin: "",
   /** Put the PDF in /public and set its path here, for example "/cv.pdf". */

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
+import { ThemeToggle } from "./ThemeToggle";
 
 const pages = [
   { href: "/about", label: "About" },
@@ -20,7 +21,11 @@ export function SiteHeader() {
         <Link href="/" className="font-display py-2 text-xl font-semibold">
           {site.name}
         </Link>
-        <nav aria-label="Main">
+        {/* On phones the button sits beside the name, above the links. */}
+        <div className="sm:order-last">
+          <ThemeToggle />
+        </div>
+        <nav aria-label="Main" className="w-full sm:ml-auto sm:w-auto">
           <ul className="flex flex-wrap gap-x-3.5 text-[0.95rem] sm:gap-x-5 sm:text-base">
             {pages.map(({ href, label }) => {
               const current = pathname === href || pathname.startsWith(`${href}/`);

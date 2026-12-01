@@ -7,7 +7,13 @@ export const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
-export function pageMetadata(title: string, description: string, path: string): Metadata {
+export function pageMetadata(
+  title: string,
+  description: string,
+  path: string,
+  /** Leave unset for pages that have their own opengraph-image file. */
+  image: string | null = "/opengraph-image",
+): Metadata {
   return {
     title,
     description,
@@ -18,7 +24,7 @@ export function pageMetadata(title: string, description: string, path: string): 
       url: path,
       siteName: site.name,
       type: "website",
-      images: ["/opengraph-image"],
+      ...(image && { images: [image] }),
     },
   };
 }

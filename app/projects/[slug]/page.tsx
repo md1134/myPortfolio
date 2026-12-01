@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) return {};
-  return pageMetadata(project.name, project.summary, `/projects/${project.slug}`);
+  return pageMetadata(project.name, project.summary, `/projects/${project.slug}`, null);
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -46,6 +46,10 @@ function Text({ title, paragraphs }: { title: string; paragraphs?: string[] }) {
 export default async function CaseStudy({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
+
+  const index = projects.indexOf(project);
+  const previous = projects[index - 1];
+  const next = projects[index + 1];
 
   return (
     <article>
@@ -124,6 +128,25 @@ export default async function CaseStudy({ params }: Props) {
           Back to all projects
         </Link>
       </div>
+
+      <nav aria-label="More projects" className="mt-10 grid gap-6 sm:grid-cols-2">
+        {previous && (
+          <p>
+            <span className="text-soft block text-base">Previous project</span>
+            <Link href={`/projects/${previous.slug}`} className="link">
+              {previous.name}
+            </Link>
+          </p>
+        )}
+        {next && (
+          <p className="sm:col-start-2 sm:text-right">
+            <span className="text-soft block text-base">Next project</span>
+            <Link href={`/projects/${next.slug}`} className="link">
+              {next.name}
+            </Link>
+          </p>
+        )}
+      </nav>
     </article>
   );
 }

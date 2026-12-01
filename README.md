@@ -12,7 +12,9 @@ npm run dev       # http://localhost:3000, shows "To add" reminders
 npm run build     # production build, reminders hidden
 ```
 
-Other checks: `npm run lint`, `npm run typecheck`, `npm run format:check`.
+Other checks: `npm run lint`, `npm run typecheck`, `npm run format:check`. GitHub runs these and the build on every push.
+
+`npm run check:content` lists what is still missing before launch (needs Node 22.18 or newer).
 
 ## Edit the content
 
@@ -21,7 +23,7 @@ Other checks: `npm run lint`, `npm run typecheck`, `npm run format:check`.
 | Name, headline, email, GitHub, LinkedIn, CV | `content/site.ts`     |
 | Case studies                                | `content/projects.ts` |
 | About, education, skills, experience        | `content/profile.ts`  |
-| CV and screenshots                          | `public/`             |
+| CV, optional photo and screenshots          | `public/`             |
 | Colours and fonts                           | `styles/globals.css`  |
 
 Empty fields and sections are hidden on the live site. Each project's `toAdd` list records what is still missing.
