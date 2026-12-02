@@ -74,16 +74,20 @@ export const projects: Project[] = [
     kind: "Team project, GreenCode Hackathon (Garage48), 2026",
     featured: true,
     summary:
-      "A water-smart advisory platform that helps Zambian smallholder maize farmers respond to rainfall variability and crop-stage risks.",
+      "A rain and dry-spell advisory platform for Zambian smallholder maize farmers. Companies pay, and farmers get free alerts by WhatsApp, SMS or USSD.",
     role: "Technical Lead",
+    result: "Working prototype. Thresholds and seed data are illustrative.",
     overview: [
-      "Mvula is a water-smart agricultural advisory platform for Zambian smallholder maize farmers. It was built at the GreenCode Hackathon run by Garage48.",
+      "Mvula gives Zambia's smallholder maize growers rain and dry-spell advice. It is run by the grain and outgrower companies that finance and buy from them. The company pays, and the farmer receives free alerts under the name of an adviser they already know.",
+      "It was built at the GreenCode Hackathon run by Garage48.",
     ],
     problem: [
-      "Smallholder maize farmers have to respond to rainfall variability and to risks that depend on the crop's growth stage.",
+      "In the 2023/24 season a dry spell hit just as maize began to tassel. The government declared a national disaster in 84 of 116 districts, and about 1 million of 2.2 million hectares of maize were destroyed, according to the UN Zambia Drought Response Appeal (May 2024).",
+      "Mvula aims to deliver the next dry spell as a warning with one clear action, not as a surprise at harvest.",
     ],
     solution: [
-      "The platform detects weather hazards from Open-Meteo data and runs crop-stage-based warning workflows. An adviser approves each warning before it is sent. Farmers are reached through WhatsApp, and the design also supports SMS and USSD.",
+      "A hazard engine checks Open-Meteo weather data each morning, 14 days back and 5 days ahead. It looks for false starts to the rains, dry spells, heat and waterlogging at each maize growth stage. Each warning comes with an evidence card and is approved by a field adviser before it reaches farmers.",
+      "Farmers join by texting a code, scanning a QR code, or being registered by an adviser. They get alerts and a short menu on WhatsApp, SMS or USSD. A dashboard gives advisers a daily queue of warnings, help requests and silent farmers, and gives company admins forecasts by ward and results. Depot clerks log deliveries so advice can be linked to what was harvested.",
     ],
     contribution: [
       "I led technical direction across backend development, system architecture and database design.",
@@ -91,22 +95,58 @@ export const projects: Project[] = [
       "I worked on weather-driven hazard detection and the crop-stage warning workflows.",
       "I supported responsible design through farmer consent, audit trails and company-level data isolation.",
     ],
+    architecture: {
+      steps: [
+        {
+          name: "Channels",
+          detail: "WhatsApp Cloud API, SMS and USSD through Africa's Talking, and web demo phones",
+        },
+        { name: "Bot engine", detail: "One conversation engine shared by every channel" },
+        {
+          name: "Postgres database",
+          detail: "Every record is scoped to a company, so data is never shared between companies",
+        },
+        {
+          name: "Hazard engine and scheduled jobs",
+          detail: "A daily weather check and weekly farmer check-ins",
+        },
+        {
+          name: "Dashboard",
+          detail:
+            "For advisers, company admins and depot clerks, plus an MCP connector for AI assistants",
+        },
+      ],
+    },
     technology: [
-      { name: "WhatsApp integration" },
-      { name: "Open-Meteo weather data" },
-      { name: "SMS and USSD channel design" },
+      {
+        name: "Next.js and TypeScript",
+        why: "One codebase for the dashboard, the API routes and the channel webhooks.",
+      },
+      { name: "Prisma and PostgreSQL", why: "A relational model scoped by company." },
+      { name: "WhatsApp Cloud API", why: "Farmers already use WhatsApp." },
+      { name: "SMS and USSD", why: "Reaches farmers with basic phones." },
+      { name: "Open-Meteo", why: "Weather data for the hazard engine." },
+      { name: "MCP server", why: "Lets an AI assistant read queues and approve warnings." },
     ],
     decisions: [
-      "An adviser approves warnings before they reach farmers.",
-      "Farmer consent and audit trails are built in, and each company's data is kept separate.",
+      "Decision support, not instruction: a person approves every warning, and approvals made through MCP are recorded as such.",
+      "Hazard thresholds are versioned in code so they can be reviewed and changed each season.",
+      "Fall armyworm questions go to an adviser, and the system never gives automatic chemical advice.",
+      "Farmers opt in explicitly, can leave by sending STOP, and each message records its source, threshold version, approver and time.",
     ],
-    links: [],
+    outcome: [
+      "A working prototype with a live demo. The hazard thresholds, company, persona and seed data are illustrative until they are calibrated with an agronomist, Zambia Meteorological Department data and pilot interviews.",
+    ],
+    links: [
+      { label: "Source code on GitHub", href: "https://github.com/md1134/Mvula" },
+      { label: "Live demo", href: "https://mvula.vercel.app" },
+    ],
     screenshots: [],
     toAdd: [
-      "Backend language, framework and database",
-      "Which channels work today: WhatsApp only, or SMS and USSD as well",
-      "Architecture diagram and the hardest decision you made",
-      "Current status, screenshots, repository link and live demo if it is still running",
+      "Check that the repository is public and that the live demo still works",
+      "Say which parts you built yourself, since this was a team project",
+      "Screenshots of the dashboard and the chat demo",
+      "Whether SMS and USSD are live or only designed, and whether any real farmers used it",
     ],
   },
   {
