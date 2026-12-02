@@ -18,13 +18,13 @@ Other checks: `npm run lint`, `npm run typecheck`, `npm run format:check`. GitHu
 
 ## Edit the content
 
-| What                                        | Where                 |
-| ------------------------------------------- | --------------------- |
-| Name, headline, email, GitHub, LinkedIn, CV | `content/site.ts`     |
-| Case studies                                | `content/projects.ts` |
-| About, education, skills, experience        | `content/profile.ts`  |
-| CV, optional photo and screenshots          | `public/`             |
-| Colours and fonts                           | `styles/globals.css`  |
+| What                                               | Where                 |
+| -------------------------------------------------- | --------------------- |
+| Name, headline, email, GitHub, LinkedIn, CV        | `content/site.ts`     |
+| Case studies                                       | `content/projects.ts` |
+| About, education, skills, experience               | `content/profile.ts`  |
+| CV (public/cv.pdf), optional photo and screenshots | `public/`             |
+| Colours and fonts                                  | `styles/globals.css`  |
 
 Empty fields and sections are hidden on the live site. Each project's `toAdd` list records what is still missing.
 

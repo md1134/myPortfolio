@@ -1,11 +1,12 @@
 export const about = [
-  "I am studying at the University of Zambia and am set to graduate on 21 May 2027. My main interest is backend engineering: designing APIs and databases, connecting systems to the services people already use, and turning scattered information into data that can be analysed. My project work includes a study planning application that earned a Grade A and a team data project on Luanshya Municipal Council.",
+  "I am completing a BSc in Computer Science (Software Engineering) at the University of Zambia, with graduation expected on 21 May 2027. My main interest is backend engineering: system architecture, database design, secure deployment and data governance, with applied machine learning and data pipelines alongside. My project work includes a study planning application that earned a Grade A and a team data project on Luanshya Municipal Council.",
   "I like to understand how the parts of a system fit together before building them, and I have taken that into technical leadership on team projects. I am looking for software engineering jobs and internships, freelance work and academic opportunities.",
 ];
 
 export const education = {
   institution: "University of Zambia",
-  status: "Degree in progress. Graduation set for 21 May 2027.",
+  degree: "BSc Computer Science (Software Engineering)",
+  status: "Expected graduation: 21 May 2027",
 };
 
 export const approach = [
@@ -14,8 +15,8 @@ export const approach = [
     detail: "Components, data flow and the database come before features.",
   },
   {
-    title: "Be clear about what works",
-    detail: "Working features, plans and concepts are labelled as what they are.",
+    title: "Protect people's data",
+    detail: "Consent, pseudonymisation, audit trails and data isolation are part of the design.",
   },
   {
     title: "Credit the team",
@@ -28,18 +29,35 @@ export const skillGroups: { title: string; skills: { name: string; evidence: str
   {
     title: "Backend and integrations",
     skills: [
-      { name: "Django and Django REST Framework", evidence: ["studyplannerapp"] },
-      { name: "API design", evidence: ["studyplannerapp"] },
-      { name: "WhatsApp integration", evidence: ["mvula"] },
+      {
+        name: "Python, Django and Django REST Framework",
+        evidence: ["studyplannerapp", "agripal"],
+      },
+      { name: "REST API design", evidence: ["studyplannerapp"] },
+      { name: "WhatsApp integration and SMS and USSD channel design", evidence: ["mvula"] },
+      { name: "Weather data with Open-Meteo", evidence: ["mvula"] },
     ],
   },
   {
-    title: "Data",
+    title: "Databases and security",
     skills: [
-      { name: "PostgreSQL", evidence: ["studyplannerapp"] },
-      { name: "Database design", evidence: ["mvula"] },
-      { name: "Data workflows", evidence: ["rtsa-ai-for-public-good"] },
+      { name: "PostgreSQL and relational design", evidence: ["studyplannerapp"] },
+      { name: "Pseudonymisation and audit logging", evidence: ["rtsa-01", "mvula"] },
+    ],
+  },
+  {
+    title: "Data and machine learning",
+    skills: [
       { name: "Web scraping and data cleaning", evidence: ["luanshya-council-data"] },
+      { name: "Cosine-similarity matching", evidence: ["studyplannerapp"] },
+      { name: "Machine-learning models for crop recommendation", evidence: ["agripal"] },
+    ],
+  },
+  {
+    title: "Deployment and tools",
+    skills: [
+      { name: "Docker and Dokploy", evidence: ["rtsa-01"] },
+      { name: "Git workflows and repository management", evidence: ["rtsa-01"] },
     ],
   },
   {
@@ -49,11 +67,8 @@ export const skillGroups: { title: string; skills: { name: string; evidence: str
   {
     title: "Architecture and leadership",
     skills: [
-      {
-        name: "System architecture",
-        evidence: ["mvula", "rtsa-ai-for-public-good", "studyplannerapp"],
-      },
-      { name: "Technical leadership", evidence: ["mvula", "rtsa-ai-for-public-good"] },
+      { name: "System architecture", evidence: ["mvula", "rtsa-01", "studyplannerapp"] },
+      { name: "Technical leadership", evidence: ["mvula", "rtsa-01"] },
     ],
   },
 ];
@@ -66,37 +81,51 @@ export const experience: {
     title: "Awards and results",
     entries: [
       {
-        title: "UNDP AI for Good Challenge winner",
-        detail: "Won as a member of Team Tesseract.",
-        project: "rtsa-ai-for-public-good",
+        title: "UNDP AI for Good Challenge winner, 2026",
+        detail: "Won as a member of Team Tesseract with RTSA-01.",
+        project: "rtsa-01",
       },
       {
         title: "Grade A, StudyPlannerApp",
-        detail: "Full-stack academic project.",
+        detail: "Academic project, 2026.",
         project: "studyplannerapp",
       },
     ],
   },
   {
-    title: "Leadership and hackathons",
+    title: "Technical leadership",
     entries: [
       {
+        title: "Technical Lead and Platform Engineer, RTSA-01",
+        detail: "Led technical governance and deployment for a five-person team, 2026.",
+        project: "rtsa-01",
+      },
+      {
         title: "Technical Lead, Mvula",
-        detail:
-          "GreenCode / Garage48. Backend, architecture, database design and WhatsApp integration.",
+        detail: "GreenCode Hackathon, Garage48, 2026.",
         project: "mvula",
       },
       {
-        title: "Technical leadership, RTSA AI for Public Good",
-        detail: "Team Tesseract.",
-        project: "rtsa-ai-for-public-good",
+        title: "Deputy Head Boy, Libala Secondary School",
+        detail: "School leadership role.",
+      },
+    ],
+  },
+  {
+    title: "Public service",
+    entries: [
+      {
+        title: "Poll Staff, Electoral Commission of Zambia",
+        detail:
+          "August 2021 and August 2026. Supported voter verification, registration procedures and polling-station logistics.",
+      },
+      {
+        title: "Seasonal Data Clerk, Examinations Council of Zambia",
+        detail:
+          "November 2021 to March 2022. Processed, verified and audited national candidate examination records and certificates.",
       },
     ],
   },
 ];
 
-export const experienceToAdd = [
-  "Internship and relevant work, with organisation, role and dates",
-  "Public-service experience",
-  "Dates and organisers for awards and hackathons",
-];
+export const experienceToAdd: string[] = [];

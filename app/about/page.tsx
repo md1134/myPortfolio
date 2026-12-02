@@ -24,6 +24,7 @@ export default function About() {
         <h2>Education</h2>
         <div>
           <p className="font-semibold">{education.institution}</p>
+          <p>{education.degree}</p>
           <p className="text-soft">{education.status}</p>
         </div>
       </section>

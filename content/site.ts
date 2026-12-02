@@ -8,12 +8,11 @@ export const site = {
   statement:
     "I build practical software systems, with a focus on backend engineering, data-driven applications, integrations and reliable system design.",
   introduction:
-    "My project work spans APIs, database design, a WhatsApp integration and public-sector data. I was the Technical Lead on Mvula, and Team Tesseract, my team, won the UNDP AI for Good Challenge.",
-  email: "",
+    "I was Technical Lead and Platform Engineer on RTSA-01, built by Team Tesseract, winner of the UNDP AI for Good Challenge. I also led the technical work on Mvula, a WhatsApp-based advisory platform for Zambian maize farmers.",
+  email: "yabeblessing@gmail.com",
   /** Optional headshot. Put the image in /public and set its path, for example "/photo.jpg". */
   photo: "",
   github: "https://github.com/md1134",
   linkedin: "",
-  /** Put the PDF in /public and set its path here, for example "/cv.pdf". */
-  cv: "",
+  cv: "/cv.pdf",
 };

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Experience and achievements",
-  "Awards, hackathons and technical leadership, including the UNDP AI for Good Challenge.",
+  "Awards, technical leadership and public service, including the UNDP AI for Good Challenge.",
   "/experience",
 );
 
