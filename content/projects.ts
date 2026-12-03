@@ -82,7 +82,7 @@ export const projects: Project[] = [
     ],
     links: [
       {
-        label: "LinkedIn post about the win",
+        label: "UNDP Zambia announcement on LinkedIn",
         href: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7529603144381730816/",
       },
       {
