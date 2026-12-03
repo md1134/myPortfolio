@@ -108,7 +108,6 @@ export const projects: Project[] = [
       },
     ],
     toAdd: [
-      "Confirm you have permission to publish this case study, including the RTSA crest shown in the screenshots",
       "The prototype link is on a domain that is not yours: check with its owner that you may link to it",
       "An architecture diagram that is safe to publish",
     ],
