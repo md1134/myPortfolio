@@ -75,7 +75,7 @@ export const skillGroups: { title: string; skills: { name: string; evidence: str
 
 export const experience: {
   title: string;
-  entries: { title: string; detail: string; project?: string }[];
+  entries: { title: string; detail: string; project?: string; href?: string }[];
 }[] = [
   {
     title: "Awards and results",
@@ -108,6 +108,27 @@ export const experience: {
       {
         title: "Deputy Head Boy, Libala Secondary School",
         detail: "School leadership role.",
+      },
+    ],
+  },
+  {
+    title: "Certificates",
+    entries: [
+      {
+        title: "CCNA: Introduction to Networks",
+        detail:
+          "Course completion certificate, Cisco Networking Academy through the University of Zambia. 17 April 2025.",
+        href: "/certificates/ccna-introduction-to-networks.pdf",
+      },
+      {
+        title: "NDG Linux Unhatched",
+        detail: "Course completion certificate, Cisco Networking Academy. 28 October 2024.",
+        href: "/certificates/ndg-linux-unhatched.pdf",
+      },
+      {
+        title: "IT Essentials: PC Hardware and Software",
+        detail: "Course completion certificate, Cisco Networking Academy. 30 August 2024.",
+        href: "/certificates/it-essentials.pdf",
       },
     ],
   },

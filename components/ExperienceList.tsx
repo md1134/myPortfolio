@@ -15,6 +15,11 @@ export function ExperienceList({ headingLevel: Heading = "h2" }: { headingLevel?
                     <Link href={`/projects/${entry.project}`} className="link">
                       {entry.title}
                     </Link>
+                  ) : entry.href ? (
+                    <a href={entry.href} target="_blank" rel="noopener noreferrer" className="link">
+                      {entry.title}
+                      <span className="sr-only"> (PDF, opens in a new tab)</span>
+                    </a>
                   ) : (
                     entry.title
                   )}

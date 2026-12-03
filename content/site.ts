@@ -13,6 +13,6 @@ export const site = {
   /** Optional headshot. Put the image in /public and set its path, for example "/photo.jpg". */
   photo: "",
   github: "https://github.com/md1134",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/blessing-yabe",
   cv: "/cv.pdf",
 };
