@@ -220,17 +220,17 @@ export const projects: Project[] = [
   {
     slug: "studyplannerapp",
     name: "StudyPlannerApp",
-    kind: "Academic project, 2026",
+    kind: "Team academic project, 2026",
     featured: true,
     summary:
       "A learning management system whose peer-matching engine pairs students with complementary academic strengths and weaknesses.",
     role: "Backend architecture, infrastructure and the peer-matching engine",
     result: "Grade A",
     overview: [
-      "StudyPlannerApp is an AI-powered learning management system with a Django REST API behind a React frontend.",
+      "StudyPlannerApp is an AI-powered learning management system with a Django REST API behind a React frontend. It was built by a team as a University of Zambia project.",
     ],
     contribution: [
-      "I engineered the core backend architecture and infrastructure, including the PostgreSQL configuration, the relational models and the REST APIs.",
+      "On the team, I engineered the core backend architecture and infrastructure, including the PostgreSQL configuration, the relational models and the REST APIs.",
       "I developed a cosine-similarity peer-matching engine that pairs students based on complementary academic strengths and weaknesses.",
       "I contributed the React application setup and the API integration.",
     ],
@@ -248,12 +248,12 @@ export const projects: Project[] = [
       { name: "Vite" },
       { name: "Cosine similarity" },
     ],
-    outcome: ["The project received a Grade A."],
+    outcome: ["The team's project received a Grade A."],
     links: [],
     screenshots: [],
     toAdd: [
       "The users and a feature list",
-      "Whether it was individual or team work",
+      "Team size and what teammates built, so the credit is accurate",
       "Tests, limitations, screenshots and repository link",
     ],
   },
