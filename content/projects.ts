@@ -1,5 +1,11 @@
 export type Link = { label: string; href: string };
-export type Screenshot = { src: string; alt: string; width: number; height: number };
+export type Screenshot = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
 
 /**
  * One entry per case study. Optional sections are left out of the page until you
@@ -141,11 +147,35 @@ export const projects: Project[] = [
       { label: "Source code on GitHub", href: "https://github.com/md1134/Mvula" },
       { label: "Live demo", href: "https://mvula.vercel.app" },
     ],
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/screenshots/mvula-landing.jpg",
+        alt: "Mvula home page. A headline reads: Rain decides the harvest. Behind it is video of a maize field.",
+        caption: "The public home page opens with the 2024 dry spell and what Mvula sends farmers.",
+        width: 1600,
+        height: 802,
+      },
+      {
+        src: "/screenshots/mvula-audiences.jpg",
+        alt: "Mvula page headed Three people. One harvest. Three cards cover farmers, extension advisers and grain companies.",
+        caption:
+          "Who it helps: farmers, extension advisers and the grain companies that pay for it.",
+        width: 1600,
+        height: 518,
+      },
+      {
+        src: "/screenshots/mvula-season.jpg",
+        alt: "A timeline of one farming season, from joining by text message to a false start, the real planting rains and a dry-spell warning approved by an adviser.",
+        caption:
+          "A season in messages: joining, a false start, the real planting rains and a dry-spell warning approved by the adviser. Photos on the site are from Wikimedia Commons contributors (CC BY / CC BY-SA).",
+        width: 1600,
+        height: 801,
+      },
+    ],
     toAdd: [
       "Check that the repository is public and that the live demo still works",
       "Say which parts you built yourself, since this was a team project",
-      "Screenshots of the dashboard and the chat demo",
+      "Screenshots of the adviser dashboard and the chat demo",
       "Whether SMS and USSD are live or only designed, and whether any real farmers used it",
     ],
   },

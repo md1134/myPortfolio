@@ -101,8 +101,11 @@ export default async function CaseStudy({ params }: Props) {
       {project.screenshots.length > 0 && (
         <Section title="Screenshots">
           <div className="space-y-6">
-            {project.screenshots.map((shot) => (
-              <Image key={shot.src} {...shot} alt={shot.alt} className="h-auto rounded-md" />
+            {project.screenshots.map(({ caption, ...shot }) => (
+              <figure key={shot.src}>
+                <Image {...shot} alt={shot.alt} className="border-line h-auto rounded-md border" />
+                <figcaption className="text-soft mt-2 max-w-[60ch] text-base">{caption}</figcaption>
+              </figure>
             ))}
           </div>
         </Section>
