@@ -41,11 +41,19 @@ export const projects: Project[] = [
     kind: "Team project, UNDP AI for Good Challenge, 2026",
     featured: true,
     summary:
-      "A road-safety decision-support system for the Road Transport and Safety Agency, built by a team of five.",
+      "A road-risk decision-support prototype for the Road Transport and Safety Agency, built by a team of five on synthetic data.",
     role: "Technical Lead and Platform Engineer",
     result: "Team Tesseract won the UNDP AI for Good Challenge",
     overview: [
-      "RTSA-01 is a road-safety decision-support system for the Road Transport and Safety Agency (RTSA), developed by Team Tesseract in collaboration with the University of Zambia AI UniPod.",
+      "RTSA-01 is a road-risk decision-support prototype for the Road Transport and Safety Agency (RTSA). Team Tesseract built it with the University of Zambia AI UniPod for the UNDP AI for Good Challenge.",
+      "Because the work involves sensitive road-safety information, this page describes the approach and shows only the sign-in screens. Everything in the prototype ran on synthetic practice data, which describes no real place, person or vehicle.",
+    ],
+    problem: [
+      "The RTSA Safety Department and its Statistics and Research team need to decide where to focus road-safety work, and they need to be able to explain why.",
+    ],
+    solution: [
+      "The system gives ranked, evidence-backed risk indications for locations, drivers and vehicles. A record gets a higher tier when more of its recorded indicators fall outside the range seen across the population and match more patterns that road-safety research links to higher risk. Indicators that move together are counted once, and every figure names what contributed to it.",
+      "It is built to support the officer, not replace them. It is advisory only, it describes risk and never culpability, and no figure is a finding about a person.",
     ],
     contribution: [
       "I led technical governance, staging-branch workflows and repository management for the five-person team.",
@@ -58,20 +66,46 @@ export const projects: Project[] = [
       { name: "Dokploy" },
       { name: "HMAC-SHA256 pseudonymisation" },
       { name: "Hash-chained audit logs" },
+      { name: "Authenticator-app sign-in" },
     ],
     decisions: [
+      "Advisory only: the decision stays with the officer.",
+      "Risk, never culpability: no figure is a finding about a person.",
+      "Every figure shows its evidence and how complete the record is assumed to be.",
       "Personal identifiers are pseudonymised, and re-identification needs two people to approve it.",
       "Audit logs are hash-chained, so tampering with earlier entries can be detected.",
+      "Sign-in uses a code sent to a work email or a username and password, then a code from an authenticator app. Repeated failed attempts lock the account, every sign-in is logged, and the administrator creates accounts.",
       "A pinned lockfile and three-stage Docker build make deployments reproducible.",
     ],
     outcome: ["Team Tesseract won the UNDP AI for Good Challenge. The award belongs to the team."],
-    links: [],
-    screenshots: [],
+    links: [
+      {
+        label: "Prototype sign-in page (authorised users only)",
+        href: "https://rtsa.samuelkaoma.dev",
+      },
+    ],
+    screenshots: [
+      {
+        src: "/screenshots/rtsa-sign-in.jpg",
+        alt: "RTSA-01 sign-in page. A notice says every figure is computed from synthetic practice data. The page is titled Road risk decision support and states three principles: advisory only, risk never culpability, and every figure shows its evidence. A sign-in form is on the right.",
+        caption:
+          "The sign-in page states the design principles and carries a synthetic-data notice. Only the sign-in screens are shown, because the project is confidential.",
+        width: 1600,
+        height: 1040,
+      },
+      {
+        src: "/screenshots/rtsa-authenticator-code.jpg",
+        alt: "RTSA-01 second sign-in step asking for the six-digit code from an authenticator app.",
+        caption: "Second step: a six-digit code from the officer's authenticator app.",
+        width: 1600,
+        height: 888,
+      },
+    ],
     toAdd: [
-      "Confirm you have permission to publish this case study, and that nothing here is confidential",
-      "The problem RTSA faces and what the system does, in public-safe terms",
+      "Confirm you have permission to publish this case study, including the RTSA crest shown in the screenshots",
+      "The prototype link is on a domain that is not yours: check with its owner that you may link to it",
       "An architecture diagram that is safe to publish",
-      "Award date and organiser, and any public link, demo or repository",
+      "Award date and organiser, and any public announcement to link to",
     ],
   },
   {
