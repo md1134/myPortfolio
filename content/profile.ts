@@ -87,7 +87,7 @@ export const experience: {
       },
       {
         title: "Grade A, StudyPlannerApp",
-        detail: "Team academic project, 2026.",
+        detail: "Pair academic project, 2026.",
         project: "studyplannerapp",
       },
     ],
