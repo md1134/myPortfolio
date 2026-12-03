@@ -81,8 +81,8 @@ export const experience: {
     title: "Awards and results",
     entries: [
       {
-        title: "UNDP AI for Good Challenge winner, 2026",
-        detail: "Won as a member of Team Tesseract with RTSA-01.",
+        title: "UNDP AI for Good Challenge winner",
+        detail: "Won as a member of Team Tesseract with RTSA-01, 19 November 2026.",
         project: "rtsa-01",
       },
       {
