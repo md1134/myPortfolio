@@ -77,8 +77,14 @@ export const projects: Project[] = [
       "Sign-in uses a code sent to a work email or a username and password, then a code from an authenticator app. Repeated failed attempts lock the account, every sign-in is logged, and the administrator creates accounts.",
       "A pinned lockfile and three-stage Docker build make deployments reproducible.",
     ],
-    outcome: ["Team Tesseract won the UNDP AI for Good Challenge. The award belongs to the team."],
+    outcome: [
+      "Team Tesseract won the UNDP AI for Good Challenge on 19 November 2026. The award belongs to the team.",
+    ],
     links: [
+      {
+        label: "LinkedIn post about the win",
+        href: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7529603144381730816/",
+      },
       {
         label: "Prototype sign-in page (authorised users only)",
         href: "https://rtsa.samuelkaoma.dev",
@@ -105,7 +111,6 @@ export const projects: Project[] = [
       "Confirm you have permission to publish this case study, including the RTSA crest shown in the screenshots",
       "The prototype link is on a domain that is not yours: check with its owner that you may link to it",
       "An architecture diagram that is safe to publish",
-      "Award date and organiser, and any public announcement to link to",
     ],
   },
   {
