@@ -220,43 +220,73 @@ export const projects: Project[] = [
   {
     slug: "studyplannerapp",
     name: "StudyPlannerApp",
-    kind: "Pair academic project, 2026",
+    kind: "Final-year project, pair, University of Zambia, 2026",
     featured: true,
     summary:
-      "A learning management system whose peer-matching engine pairs students with complementary academic strengths and weaknesses.",
+      "A web study planner that matches University of Zambia students for group study, using cosine similarity on their strengths, weaknesses and free time.",
     role: "Backend architecture, infrastructure and the peer-matching engine",
     result: "Grade A",
     overview: [
-      "StudyPlannerApp is an AI-powered learning management system with a Django REST API behind a React frontend. I built it with one partner as a University of Zambia project.",
+      "StudyPlannerApp is a final-year project in the Department of Computing and Informatics at the University of Zambia. A student rates how strong they are in each course and how much help they need, and the app proposes a study partner whose strengths cover those needs.",
+      "I built it with Phil Samakayi. The code is a Django REST API behind a React frontend, with PostgreSQL storing the data.",
     ],
     problem: [
       "Students often study alone, and it is hard to find a peer who is strong where you are weak and free at the same time.",
     ],
     solution: [
-      "Each student rates their strength and their need for support in a subject on a scale of 1 to 5, and marks the weekly time blocks when they are free. A peer matcher compares those profiles and suggests a study partner with a relevance score.",
-      "Students can then schedule a session with a match, plan their own study sessions, get reminders for sessions starting in the next 24 hours, and track subject goals.",
+      "Each student rates their strength and their need for support in a course on a scale of 1 to 5, and marks the weekly time blocks when they are free. The matcher then suggests a partner and gives a relevance score.",
+      "For a match, the student can schedule a GroupStudy session, mark it complete or cancel it, and rate it from 1 to 5. The ratings feed a metric that compares the share of ratings of 4 or more with a 75 percent relevance target.",
+      "Around the matcher, the app has a personal study planner with no double-booking, subject goals with target dates, and a dashboard reminder for any session starting in the next 24 hours.",
     ],
     contribution: [
+      "I wrote the first working version of the app, including the peer-matching engine that uses cosine similarity.",
       "I engineered the core backend architecture and infrastructure, including the PostgreSQL configuration, the relational models and the REST APIs.",
-      "I developed a cosine-similarity peer-matching engine that pairs students based on complementary academic strengths and weaknesses.",
+      "I moved the database to PostgreSQL ahead of deployment, and made the account role read-only at registration so nobody can give themselves administrator rights.",
       "I contributed the React application setup and the API integration.",
+      "Phil Samakayi set up the project scaffold, wrote the automated back-end test suite and built many of the planner, reminder and GroupStudy features.",
     ],
     architecture: {
       steps: [
-        { name: "React frontend", detail: "Built and served in development with Vite" },
-        { name: "Django REST API", detail: "Application logic and the peer-matching engine" },
-        { name: "PostgreSQL", detail: "Relational models and persistent data" },
+        {
+          name: "React frontend",
+          detail: "React 18 and Vite, calling the API with token-based sign-in",
+        },
+        {
+          name: "Django REST API",
+          detail: "Separate apps for accounts, subjects, assessments, scheduling and matching",
+        },
+        {
+          name: "Matching engine",
+          detail:
+            "NumPy and scikit-learn compare each student's needs with each candidate's strengths",
+        },
+        {
+          name: "PostgreSQL",
+          detail: "Relational models for students, assessments, slots, matches and feedback",
+        },
       ],
     },
     technology: [
-      { name: "Django REST Framework" },
-      { name: "PostgreSQL" },
-      { name: "React" },
-      { name: "Vite" },
-      { name: "Cosine similarity" },
+      { name: "Django and Django REST Framework", why: "The API, with JWT tokens for sign-in." },
+      {
+        name: "PostgreSQL",
+        why: "Relational storage for students, assessments, availability and matches.",
+      },
+      { name: "React and Vite", why: "The student-facing interface." },
+      { name: "NumPy and scikit-learn", why: "Cosine similarity for the matching engine." },
     ],
-    outcome: ["I received a Grade A for this project."],
-    links: [],
+    decisions: [
+      "How a match is scored: a student's need is their weakness and their lack of strength in the course. A candidate's offer is their strength and their lack of weakness. The engine compares the two with cosine similarity.",
+      "If two students share no free time slot, the score is multiplied by 0.75, so a good but unschedulable match ranks lower.",
+      "The README lists known limitations: cosine similarity ignores how strong a candidate is, so proportional profiles can tie; the availability check needs an exact slot match, not an overlap; and there is no accept or decline step for a proposed partner.",
+    ],
+    outcome: [
+      "I received a Grade A for this project.",
+      "The repository includes more than 90 automated back-end tests and Unified Process documentation with UML diagrams.",
+    ],
+    links: [
+      { label: "Source code on GitHub", href: "https://github.com/Phil-Samakayi/StudyPlannerApp" },
+    ],
     screenshots: [
       {
         src: "/screenshots/spa-peer-match.jpg",
@@ -300,9 +330,9 @@ export const projects: Project[] = [
       },
     ],
     toAdd: [
-      "What your partner built, so the credit is accurate",
-      "How the matching works in plain words, and what makes a relevance score",
-      "Tests, limitations and a repository link",
+      "Confirm Phil is happy to be named and for you to link to his repository",
+      "Check the credit lines against who did what, especially the models and API work",
+      "A deployed link, if the app is hosted anywhere",
     ],
   },
   {
