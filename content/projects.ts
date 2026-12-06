@@ -284,9 +284,7 @@ export const projects: Project[] = [
       "I received a Grade A for this project.",
       "The repository includes more than 90 automated back-end tests and Unified Process documentation with UML diagrams.",
     ],
-    links: [
-      { label: "Source code on GitHub", href: "https://github.com/md1134/StudyPlannerApp" },
-    ],
+    links: [{ label: "Source code on GitHub", href: "https://github.com/md1134/StudyPlannerApp" }],
     screenshots: [
       {
         src: "/screenshots/spa-peer-match.jpg",
