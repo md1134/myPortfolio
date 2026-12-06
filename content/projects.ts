@@ -285,7 +285,7 @@ export const projects: Project[] = [
       "The repository includes more than 90 automated back-end tests and Unified Process documentation with UML diagrams.",
     ],
     links: [
-      { label: "Source code on GitHub", href: "https://github.com/Phil-Samakayi/StudyPlannerApp" },
+      { label: "Source code on GitHub", href: "https://github.com/md1134/StudyPlannerApp" },
     ],
     screenshots: [
       {
