@@ -220,15 +220,15 @@ export const projects: Project[] = [
   {
     slug: "studyplannerapp",
     name: "StudyPlannerApp",
-    kind: "Final-year project, pair, University of Zambia, 2026",
+    kind: "Final-year project, University of Zambia, 2026",
     featured: true,
     summary:
       "A web study planner that matches University of Zambia students for group study, using cosine similarity on their strengths, weaknesses and free time.",
-    role: "Backend architecture, infrastructure and the peer-matching engine",
+    role: "Project idea, backend architecture, infrastructure and the peer-matching engine",
     result: "Grade A",
     overview: [
       "StudyPlannerApp is a final-year project in the Department of Computing and Informatics at the University of Zambia. A student rates how strong they are in each course and how much help they need, and the app proposes a study partner whose strengths cover those needs.",
-      "I built it with Phil Samakayi. The code is a Django REST API behind a React frontend, with PostgreSQL storing the data.",
+      "The project and the idea were mine. I built it with Phil Samakayi, who created the shared repository we used. The code is a Django REST API behind a React frontend, with PostgreSQL storing the data.",
     ],
     problem: [
       "Students often study alone, and it is hard to find a peer who is strong where you are weak and free at the same time.",
@@ -243,7 +243,7 @@ export const projects: Project[] = [
       "I engineered the core backend architecture and infrastructure, including the PostgreSQL configuration, the relational models and the REST APIs.",
       "I moved the database to PostgreSQL ahead of deployment, and made the account role read-only at registration so nobody can give themselves administrator rights.",
       "I contributed the React application setup and the API integration.",
-      "Phil Samakayi set up the project scaffold, wrote the automated back-end test suite and built many of the planner, reminder and GroupStudy features.",
+      "Phil Samakayi, my project partner, created the shared repository, wrote the automated back-end test suite and built many of the planner, reminder and GroupStudy features.",
     ],
     architecture: {
       steps: [
@@ -331,7 +331,6 @@ export const projects: Project[] = [
     ],
     toAdd: [
       "Confirm Phil is happy to be named and for you to link to his repository",
-      "Check the credit lines against who did what, especially the models and API work",
       "A deployed link, if the app is hosted anywhere",
     ],
   },
