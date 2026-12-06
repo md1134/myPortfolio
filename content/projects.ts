@@ -108,7 +108,6 @@ export const projects: Project[] = [
       },
     ],
     toAdd: [
-      "Confirm you have permission to publish this case study, including the RTSA crest shown in the screenshots",
       "The prototype link is on a domain that is not yours: check with its owner that you may link to it",
       "An architecture diagram that is safe to publish",
     ],
@@ -221,41 +220,116 @@ export const projects: Project[] = [
   {
     slug: "studyplannerapp",
     name: "StudyPlannerApp",
-    kind: "Academic project, 2026",
+    kind: "Final-year project, University of Zambia, 2026",
     featured: true,
     summary:
-      "A learning management system whose peer-matching engine pairs students with complementary academic strengths and weaknesses.",
-    role: "Backend architecture, infrastructure and the peer-matching engine",
+      "A web study planner that matches University of Zambia students for group study, using cosine similarity on their strengths, weaknesses and free time.",
+    role: "Project idea, backend architecture, infrastructure and the peer-matching engine",
     result: "Grade A",
     overview: [
-      "StudyPlannerApp is an AI-powered learning management system with a Django REST API behind a React frontend.",
+      "StudyPlannerApp is a final-year project in the Department of Computing and Informatics at the University of Zambia. A student rates how strong they are in each course and how much help they need, and the app proposes a study partner whose strengths cover those needs.",
+      "The project and the idea were mine. I built it with Phil Samakayi, who created the shared repository we used. The code is a Django REST API behind a React frontend, with PostgreSQL storing the data.",
+    ],
+    problem: [
+      "Students often study alone, and it is hard to find a peer who is strong where you are weak and free at the same time.",
+    ],
+    solution: [
+      "Each student rates their strength and their need for support in a course on a scale of 1 to 5, and marks the weekly time blocks when they are free. The matcher then suggests a partner and gives a relevance score.",
+      "For a match, the student can schedule a GroupStudy session, mark it complete or cancel it, and rate it from 1 to 5. The ratings feed a metric that compares the share of ratings of 4 or more with a 75 percent relevance target.",
+      "Around the matcher, the app has a personal study planner with no double-booking, subject goals with target dates, and a dashboard reminder for any session starting in the next 24 hours.",
     ],
     contribution: [
+      "I wrote the first working version of the app, including the peer-matching engine that uses cosine similarity.",
       "I engineered the core backend architecture and infrastructure, including the PostgreSQL configuration, the relational models and the REST APIs.",
-      "I developed a cosine-similarity peer-matching engine that pairs students based on complementary academic strengths and weaknesses.",
+      "I moved the database to PostgreSQL ahead of deployment, and made the account role read-only at registration so nobody can give themselves administrator rights.",
       "I contributed the React application setup and the API integration.",
+      "Phil Samakayi, my project partner, created the shared repository, wrote the automated back-end test suite and built many of the planner, reminder and GroupStudy features.",
     ],
     architecture: {
       steps: [
-        { name: "React frontend", detail: "Built and served in development with Vite" },
-        { name: "Django REST API", detail: "Application logic and the peer-matching engine" },
-        { name: "PostgreSQL", detail: "Relational models and persistent data" },
+        {
+          name: "React frontend",
+          detail: "React 18 and Vite, calling the API with token-based sign-in",
+        },
+        {
+          name: "Django REST API",
+          detail: "Separate apps for accounts, subjects, assessments, scheduling and matching",
+        },
+        {
+          name: "Matching engine",
+          detail:
+            "NumPy and scikit-learn compare each student's needs with each candidate's strengths",
+        },
+        {
+          name: "PostgreSQL",
+          detail: "Relational models for students, assessments, slots, matches and feedback",
+        },
       ],
     },
     technology: [
-      { name: "Django REST Framework" },
-      { name: "PostgreSQL" },
-      { name: "React" },
-      { name: "Vite" },
-      { name: "Cosine similarity" },
+      { name: "Django and Django REST Framework", why: "The API, with JWT tokens for sign-in." },
+      {
+        name: "PostgreSQL",
+        why: "Relational storage for students, assessments, availability and matches.",
+      },
+      { name: "React and Vite", why: "The student-facing interface." },
+      { name: "NumPy and scikit-learn", why: "Cosine similarity for the matching engine." },
     ],
-    outcome: ["The project received a Grade A."],
-    links: [],
-    screenshots: [],
+    decisions: [
+      "How a match is scored: a student's need is their weakness and their lack of strength in the course. A candidate's offer is their strength and their lack of weakness. The engine compares the two with cosine similarity.",
+      "If two students share no free time slot, the score is multiplied by 0.75, so a good but unschedulable match ranks lower.",
+      "The README lists known limitations: cosine similarity ignores how strong a candidate is, so proportional profiles can tie; the availability check needs an exact slot match, not an overlap; and there is no accept or decline step for a proposed partner.",
+    ],
+    outcome: [
+      "I received a Grade A for this project.",
+      "The repository includes more than 90 automated back-end tests and Unified Process documentation with UML diagrams.",
+    ],
+    links: [{ label: "Source code on GitHub", href: "https://github.com/md1134/StudyPlannerApp" }],
+    screenshots: [
+      {
+        src: "/screenshots/spa-peer-match.jpg",
+        alt: "StudyPlannerApp peer matcher. A student selects the course CSC4004 Projects and the app reports a match with a relevance score of 99 percent.",
+        caption:
+          "The peer matcher suggests a study partner for a chosen course, with a relevance score.",
+        width: 1600,
+        height: 838,
+      },
+      {
+        src: "/screenshots/spa-self-assessment.jpg",
+        alt: "Subject self-assessment form with two sliders from 1 to 5: strength score and need for support.",
+        caption:
+          "Self-assessment: how strong the student is in a subject, and how much support they need.",
+        width: 1600,
+        height: 837,
+      },
+      {
+        src: "/screenshots/spa-availability.jpg",
+        alt: "Weekly recurring availability grid. Time blocks from 8 AM to 8 PM run down the side and days of the week run across, with available blocks highlighted.",
+        caption:
+          "Weekly availability grid, used to line up students who are free at the same time.",
+        width: 1600,
+        height: 899,
+      },
+      {
+        src: "/screenshots/spa-study-sessions.jpg",
+        alt: "My Study Sessions tab with a reminder banner for a session in the next 24 hours and a form to plan a new session.",
+        caption:
+          "Personal study sessions, with a reminder for anything starting in the next 24 hours.",
+        width: 1600,
+        height: 882,
+      },
+      {
+        src: "/screenshots/spa-dashboard.jpg",
+        alt: "StudyPlannerApp dashboard showing active peer matches and group study sessions. Another student's name is hidden.",
+        caption:
+          "The dashboard: active matches and scheduled group sessions. Another student's name is hidden.",
+        width: 1600,
+        height: 840,
+      },
+    ],
     toAdd: [
-      "The users and a feature list",
-      "Whether it was individual or team work",
-      "Tests, limitations, screenshots and repository link",
+      "Confirm Phil is happy to be named and for you to link to his repository",
+      "A deployed link, if the app is hosted anywhere",
     ],
   },
   {
