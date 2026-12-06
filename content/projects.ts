@@ -229,6 +229,13 @@ export const projects: Project[] = [
     overview: [
       "StudyPlannerApp is an AI-powered learning management system with a Django REST API behind a React frontend. I built it with one partner as a University of Zambia project.",
     ],
+    problem: [
+      "Students often study alone, and it is hard to find a peer who is strong where you are weak and free at the same time.",
+    ],
+    solution: [
+      "Each student rates their strength and their need for support in a subject on a scale of 1 to 5, and marks the weekly time blocks when they are free. A peer matcher compares those profiles and suggests a study partner with a relevance score.",
+      "Students can then schedule a session with a match, plan their own study sessions, get reminders for sessions starting in the next 24 hours, and track subject goals.",
+    ],
     contribution: [
       "I engineered the core backend architecture and infrastructure, including the PostgreSQL configuration, the relational models and the REST APIs.",
       "I developed a cosine-similarity peer-matching engine that pairs students based on complementary academic strengths and weaknesses.",
@@ -250,11 +257,52 @@ export const projects: Project[] = [
     ],
     outcome: ["I received a Grade A for this project."],
     links: [],
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/screenshots/spa-peer-match.jpg",
+        alt: "StudyPlannerApp peer matcher. A student selects the course CSC4004 Projects and the app reports a match with a relevance score of 99 percent.",
+        caption:
+          "The peer matcher suggests a study partner for a chosen course, with a relevance score.",
+        width: 1600,
+        height: 838,
+      },
+      {
+        src: "/screenshots/spa-self-assessment.jpg",
+        alt: "Subject self-assessment form with two sliders from 1 to 5: strength score and need for support.",
+        caption:
+          "Self-assessment: how strong the student is in a subject, and how much support they need.",
+        width: 1600,
+        height: 837,
+      },
+      {
+        src: "/screenshots/spa-availability.jpg",
+        alt: "Weekly recurring availability grid. Time blocks from 8 AM to 8 PM run down the side and days of the week run across, with available blocks highlighted.",
+        caption:
+          "Weekly availability grid, used to line up students who are free at the same time.",
+        width: 1600,
+        height: 899,
+      },
+      {
+        src: "/screenshots/spa-study-sessions.jpg",
+        alt: "My Study Sessions tab with a reminder banner for a session in the next 24 hours and a form to plan a new session.",
+        caption:
+          "Personal study sessions, with a reminder for anything starting in the next 24 hours.",
+        width: 1600,
+        height: 882,
+      },
+      {
+        src: "/screenshots/spa-dashboard.jpg",
+        alt: "StudyPlannerApp dashboard showing active peer matches and group study sessions. Another student's name is hidden.",
+        caption:
+          "The dashboard: active matches and scheduled group sessions. Another student's name is hidden.",
+        width: 1600,
+        height: 840,
+      },
+    ],
     toAdd: [
-      "The users and a feature list",
       "What your partner built, so the credit is accurate",
-      "Tests, limitations, screenshots and repository link",
+      "How the matching works in plain words, and what makes a relevance score",
+      "Tests, limitations and a repository link",
     ],
   },
   {
